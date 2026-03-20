@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Dashboard - Player Data</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #D4AF37 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        h1 {
+            color: #D4AF37;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .subtitle {
+            color: #f5f5f5;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .add-user-section {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .add-user-section h2 {
+            color: #D4AF37;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-user-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background: rgba(255, 255, 255, 0.1);
+            color: #f5f5f5;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+        }
+
+        .add-button {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #D4AF37, #b8941f);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .add-button:hover {
+            background: linear-gradient(to right, #b8941f, #D4AF37);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .refresh-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .refresh-button {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #1a73e8, #0d5bb5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .refresh-button:hover {
+            background: linear-gradient(to right, #0d5bb5, #1a73e8);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 91, 181, 0.4);
+        }
+
+        .refresh-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-type-btn {
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid #555;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .refresh-type-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #D4AF37;
+        }
+
+        .refresh-type-btn.active {
+            background: rgba(212, 175, 55, 0.3);
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+
+        .data-info {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #D4AF37;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(to right, #000000, #333333);
+        }
+
+        th {
+            padding: 18px 15px;
+            text-align: left;
+            color: #D4AF37;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(30, 30, 30, 0.5);
+        }
+
+        tbody tr:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        td {
+            padding: 15px;
+            font-size: 1rem;
+        }
+
+        .user-id {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .user-id-masked {
+            color: #aaa;
+            position: relative;
+        }
+
+        .user-id-masked::after {
+            content: '***';
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+
+        .user-id-full {
+            color: #90ee90;
+            font-weight: bold;
+        }
+
+        .status-button {
+            padding: 8px 15px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 170px;
+            font-size: 0.95rem;
+        }
+
+        .status-active {
+            background: linear-gradient(to right, #28a745, #1e7e34);
+            color: white;
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .status-inactive {
+            background: linear-gradient(to right, #6c757d, #495057);
+            color: white;
+            box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+        }
+
+        .status-error {
+            background: linear-gradient(to right, #ff6b00, #ff3300);
+            color: white;
+            box-shadow: 0 4px 8px rgba(255, 107, 0, 0.4);
+            animation: pulse-error 2s infinite;
+        }
+
+        .status-process {
+            background: linear-gradient(to right, #17a2b8, #138496);
+            color: white;
+            box-shadow: 0 4px 8px rgba(23, 162, 184, 0.4);
+            animation: pulse-process 2s infinite;
+        }
+
+        .status-withdraw {
+            background: linear-gradient(to right, #6610f2, #520dc2);
+            color: white;
+            box-shadow: 0 4px 8px rgba(102, 16, 242, 0.4);
+            animation: pulse-withdraw 1.5s infinite;
+        }
+
+        @keyframes pulse-error {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 107, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+        }
+
+        @keyframes pulse-process {
+            0% { box-shadow: 0 0 0 0 rgba(23, 162, 184, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(23, 162, 184, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(23, 162, 184, 0); }
+        }
+
+        @keyframes pulse-withdraw {
+            0% { box-shadow: 0 0 0 0 rgba(102, 16, 242, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(102, 16, 242, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 16, 242, 0); }
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-active .status-indicator {
+            background: #90ee90;
+            box-shadow: 0 0 8px #90ee90;
+        }
+
+        .status-inactive .status-indicator {
+            background: #adb5bd;
+            box-shadow: 0 0 8px #adb5bd;
+        }
+
+        .status-error .status-indicator {
+            background: #ffcc00;
+            box-shadow: 0 0 8px #ffcc00;
+            animation: blink 1.5s infinite;
+        }
+
+        .status-process .status-indicator {
+            background: #17d3ff;
+            box-shadow: 0 0 8px #17d3ff;
+            animation: spin 2s linear infinite;
+        }
+
+        .status-withdraw .status-indicator {
+            background: #9d4edd;
+            box-shadow: 0 0 8px #9d4edd;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .rate-win {
+            font-weight: bold;
+            color: #90ee90;
+            text-shadow: 0 0 5px rgba(144, 238, 144, 0.7);
+        }
+
+        .sensor-notice {
+            background: rgba(220, 53, 69, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #dc3545;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .id-manual-notice {
+            background: rgba(40, 167, 69, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #28a745;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reset-notice {
+            background: rgba(255, 193, 7, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #ffc107;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .add-user-form {
+                flex-direction: column;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+            
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.95rem;
+            }
+            
+            .status-button {
+                min-width: 160px;
+                padding: 7px 12px;
+            }
+            
+            .refresh-options {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .refresh-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+            
+            .status-button {
+                min-width: 150px;
+                font-size: 0.9rem;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> Game Dashboard</h1>
+            <p class="subtitle">Data Pemain & Status Game - Pragmatic Play & PG SOFT</p>
+        </header>
+        
+        <div class="content-wrapper">
+            <section class="add-user-section">
+                <h2><i class="fas fa-user-plus"></i> Tambah User ID Manual</h2>
+                <div class="add-user-form">
+                    <div class="form-group">
+                        <label for="new-user-id">User ID</label>
+                        <input type="text" id="new-user-id" placeholder="Contoh: budi123, sari_45, anton-7, john_doe99">
+                        <small style="color: #aaa; font-size: 0.85rem;">Format bebas: huruf, angka, underscore, atau tanda hubung</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-game">Nama Game</label>
+                        <select id="new-game">
+                            <option value="">Pilih Game</option>
+                            <!-- Games will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-status">Status Awal</label>
+                        <select id="new-status">
+                            <option value="active">Sukses Aktif</option>
+                            <option value="inactive">Tidak Aktif</option>
+                            <option value="error">Error</option>
+                            <option value="process">Dalam Proses</option>
+                            <option value="withdraw">Withdraw Sukses</option>
+                        </select>
+                    </div>
+                    <button class="add-button" id="add-user-btn">
+                        <i class="fas fa-plus-circle"></i> Tambah User
+                    </button>
+                </div>
+                <div class="sensor-notice">
+                    <i class="fas fa-eye-slash"></i>
+                    <span>User ID otomatis akan disensor 3 karakter terakhir. User ID manual akan ditampilkan lengkap.</span>
+                </div>
+                <div class="id-manual-notice">
+                    <i class="fas fa-user-check"></i>
+                    <span>User ID manual dapat berupa kombinasi huruf, angka, underscore (_), atau tanda hubung (-) tanpa batasan format.</span>
+                </div>
+                <div class="reset-notice">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Refresh akan menghapus SEMUA data (termasuk manual) dan mengganti dengan data acak baru.</span>
+                </div>
+            </section>
+            
+            <div class="refresh-section">
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <button class="refresh-button" id="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                    <div class="refresh-options">
+                        <button class="refresh-type-btn active" id="refresh-full">
+                            <i class="fas fa-redo"></i> Refresh Semua
+                        </button>
+                        <button class="refresh-type-btn" id="refresh-auto">
+                            <i class="fas fa-random"></i> Refresh Otomatis Saja
+                        </button>
+                    </div>
+                </div>
+                <div class="data-info">
+                    <i class="fas fa-info-circle"></i> <span id="refresh-info">Refresh akan mengganti SEMUA data dengan data acak baru</span>
+                </div>
+            </div>
+            
+            <section class="table-container">
+                <table id="game-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Game</th>
+                            <th>Provider</th>
+                            <th>User ID</th>
+                            <th>Status</th>
+                            <th>Rate Win</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+            
+            <div class="status-legend" style="background: rgba(0, 0, 0, 0.7); padding: 20px; border-radius: 15px; border: 1px solid #D4AF37;">
+                <h3 style="color: #D4AF37; margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Keterangan Status:</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="status-indicator" style="background: #90ee90; box-shadow: 0 0 8px #90ee90;"></div>
+                        <span><strong>SUKSES AKTIF</strong> - User berhasil terhubung dan aktif bermain</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="status-indicator" style="background: #adb5bd; box-shadow: 0 0 8px #adb5bd;"></div>
+                        <span><strong>TIDAK AKTIF</strong> - User tidak aktif sementara waktu</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="status-indicator" style="background: #ffcc00; box-shadow: 0 0 8px #ffcc00; animation: blink 1.5s infinite;"></div>
+                        <span><strong>ERROR</strong> - Terjadi masalah koneksi atau sistem</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="status-indicator" style="background: #17d3ff; box-shadow: 0 0 8px #17d3ff; animation: spin 2s linear infinite;"></div>
+                        <span><strong>DALAM PROSES</strong> - Transaksi atau proses sedang berjalan</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="status-indicator" style="background: #9d4edd; box-shadow: 0 0 8px #9d4edd; animation: blink 1s infinite;"></div>
+                        <span><strong>WITHDRAW SUKSES</strong> - Penarikan dana berhasil dilakukan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Game Dashboard &copy; 2023 - Data dihasilkan secara acak dengan kombinasi game dari Pragmatic Play dan PG SOFT</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #ff6b6b;"><i class="fas fa-shield-alt"></i> User ID otomatis telah disensor untuk keamanan data</p>
+            <p style="margin-top: 5px; font-size: 0.8rem; color: #90ee90;"><i class="fas fa-user-check"></i> User ID manual ditampilkan lengkap tanpa sensor</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data game dan provider
+        const games = [
+            // Pragmatic Play games
+            { name: "Gates of Olympus", provider: "PRAGMATIC PLAY" },
+            { name: "Sweet Bonanza", provider: "PRAGMATIC PLAY" },
+            { name: "Starlight Princess", provider: "PRAGMATIC PLAY" },
+            { name: "Sugar Rush 1000", provider: "PRAGMATIC PLAY" },
+            { name: "5 Lions Megaways", provider: "PRAGMATIC PLAY" },
+            { name: "The Dog House Megaways", provider: "PRAGMATIC PLAY" },
+            { name: "Big Bass Bonanza", provider: "PRAGMATIC PLAY" },
+            { name: "Mahjong Wins", provider: "PRAGMATIC PLAY" },
+            { name: "Gates of Olympus 1000", provider: "PRAGMATIC PLAY" },
+            { name: "Sweet Bonanza 1000", provider: "PRAGMATIC PLAY" },
+            { name: "Starlight Princess 1000", provider: "PRAGMATIC PLAY" },
+            { name: "Power of Thor Megaways", provider: "PRAGMATIC PLAY" },
+            { name: "Gates of Gatot Kaca", provider: "PRAGMATIC PLAY" },
+            { name: "Wild West Gold", provider: "PRAGMATIC PLAY" },
+            { name: "Aztec Gems", provider: "PRAGMATIC PLAY" },
+            
+            // PG SOFT games
+            { name: "Fortune Tiger", provider: "PG SOFT" },
+            { name: "Mahjong Ways", provider: "PG SOFT" },
+            { name: "Mahjong Ways 2", provider: "PG SOFT" },
+            { name: "Lucky Neko", provider: "PG SOFT" },
+            { name: "Fortune Rabbit", provider: "PG SOFT" },
+            { name: "Dragon Hatch", provider: "PG SOFT" },
+            { name: "Fortune Ox", provider: "PG SOFT" },
+            { name: "Dragon Hatch 2", provider: "PG SOFT" },
+            { name: "Ganesha Gold", provider: "PG SOFT" },
+            { name: "Caishen Wins", provider: "PG SOFT" },
+            { name: "Fortune Mouse", provider: "PG SOFT" },
+            { name: "Fortune Dragon", provider: "PG SOFT" },
+            { name: "Medusa", provider: "PG SOFT" },
+            { name: "Medusa II", provider: "PG SOFT" },
+            { name: "Buffalo Win", provider: "PG SOFT" },
+            { name: "Plushie Frenzy", provider: "PG SOFT" },
+            { name: "Wild Bounty Showdown", provider: "PG SOFT" },
+            { name: "Prosperity Fortune Tree", provider: "PG SOFT" },
+            { name: "Hood vs Wolf", provider: "PG SOFT" },
+            { name: "Gem Saviour", provider: "PG SOFT" }
+        ];
+
+        // Nama-nama realistis untuk User ID (nama orang Indonesia umum)
+        const firstNames = [
+            "budi", "sari", "dian", "agus", "rini", "eko", "lina", "adi", "maya", "tono",
+            "nina", "hadi", "yuni", "rama", "tina", "andi", "sinta", "joko", "dwi", "rudi",
+            "dina", "bambang", "ratna", "heru", "susi", "iqbal", "dewi", "joni", "linda", "fajar",
+            "rosa", "irwan", "melati", "anton", "ria", "juli", "bima", "citra", "doni", "puteri",
+            "adit", "nanda", "rafi", "salsa", "rizky", "amel", "rian", "nita", "yoga", "wulan"
+        ];
+
+        const lastNames = [
+            "santoso", "wijaya", "kusuma", "setiawan", "pratama", "halim", "nugroho", "susanto",
+            "wibowo", "handoko", "saputra", "gunawan", "lim", "tan", "chen", "wong", "lee", "soe",
+            "hakim", "yulianto", "hidayat", "purnomo", "rahman", "nasution", "simanjuntak",
+            "siregar", "sinaga", "butar", "manalu", "sihombing", "pangestu", "wijayanto"
+        ];
+
+        // Array untuk menyimpan data user manual (tidak disensor)
+        const manualUsers = new Set();
+        let refreshMode = 'full'; // 'full' atau 'auto'
+
+        // Fungsi untuk menghasilkan angka acak dalam rentang
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // Fungsi untuk menghasilkan User ID yang realistis (nama + angka)
+        function generateRealisticUserId() {
+            const firstName = firstNames[getRandomInt(0, firstNames.length - 1)];
+            const lastName = lastNames[getRandomInt(0, lastNames.length - 1)];
+            const randomNum = getRandomInt(1, 999);
+            
+            // Pilih format: hanya nama depan + angka, atau nama depan nama belakang + angka
+            const formats = [
+                () => `${firstName}${randomNum}`,
+                () => `${firstName}${lastName.substring(0, 3)}${randomNum}`,
+                () => `${firstName.substring(0, 3)}${lastName.substring(0, 2)}${randomNum}`,
+                () => `${firstName}${getRandomInt(10, 99)}`,
+                () => `${firstName.substring(0, 4)}${lastName.substring(0, 1)}${getRandomInt(1, 9)}`
+            ];
+            
+            const selectedFormat = formats[getRandomInt(0, formats.length - 1)];
+            return selectedFormat();
+        }
+
+        // Fungsi untuk menyensor User ID (3 karakter terakhir)
+        function maskUserId(userId, isManual = false) {
+            if (isManual || manualUsers.has(userId)) {
+                return userId; // Tampilkan lengkap untuk user manual
+            }
+            
+            if (userId.length <= 3) {
+                return userId; // Jika terlalu pendek, tampilkan asli
+            }
+            
+            // Sensor 3 karakter terakhir
+            const visiblePart = userId.slice(0, -3);
+            return `${visiblePart}***`;
+        }
+
+        // Fungsi untuk menghasilkan rate win acak antara 150.000 - 1.050.000
+        function generateRandomRateWin() {
+            const rate = getRandomInt(150000, 1050000);
+            return rate.toLocaleString('id-ID');
+        }
+
+        // Fungsi untuk menghasilkan data acak
+        function generateRandomData() {
+            const data = [];
+            const usedUserIds = new Set();
+            
+            for (let i = 1; i <= 10; i++) {
+                const randomGameIndex = getRandomInt(0, games.length - 1);
+                const game = games[randomGameIndex];
+                
+                // Generate user ID yang realistis dan unik
+                let userId;
+                do {
+                    userId = generateRealisticUserId();
+                } while (usedUserIds.has(userId) || manualUsers.has(userId));
+                usedUserIds.add(userId);
+                
+                // Status acak (40% aktif, 20% tidak aktif, 15% error, 15% dalam proses, 10% withdraw sukses)
+                const randomStatus = Math.random();
+                let status;
+                if (randomStatus < 0.4) {
+                    status = "active";
+                } else if (randomStatus < 0.6) {
+                    status = "inactive";
+                } else if (randomStatus < 0.75) {
+                    status = "error";
+                } else if (randomStatus < 0.9) {
+                    status = "process";
+                } else {
+                    status = "withdraw";
+                }
+                
+                data.push({
+                    no: i,
+                    gameName: game.name,
+                    provider: game.provider,
+                    userId: userId.toLowerCase(),
+                    status: status,
+                    rateWin: generateRandomRateWin(),
+                    isManual: false
+                });
+            }
+            
+            return data;
+        }
+
+        // Fungsi untuk mengisi dropdown game
+        function populateGameDropdown() {
+            const gameSelect = document.getElementById('new-game');
+            games.forEach(game => {
+                const option = document.createElement('option');
+                option.value = game.name;
+                option.textContent = `${game.name} (${game.provider})`;
+                gameSelect.appendChild(option);
+            });
+        }
+
+        // Fungsi untuk mendapatkan teks status berdasarkan nilai
+        function getStatusText(statusValue) {
+            switch(statusValue) {
+                case 'active': return 'SUKSES AKTIF';
+                case 'inactive': return 'TIDAK AKTIF';
+                case 'error': return 'ERROR';
+                case 'process': return 'DALAM PROSES';
+                case 'withdraw': return 'WITHDRAW SUKSES';
+                default: return 'TIDAK DIKETAHUI';
+            }
+        }
+
+        // Fungsi untuk mendapatkan kelas status berdasarkan nilai
+        function getStatusClass(statusValue) {
+            switch(statusValue) {
+                case 'active': return 'status-active';
+                case 'inactive': return 'status-inactive';
+                case 'error': return 'status-error';
+                case 'process': return 'status-process';
+                case 'withdraw': return 'status-withdraw';
+                default: return 'status-inactive';
+            }
+        }
+
+        // Fungsi untuk mendapatkan ikon status berdasarkan nilai
+        function getStatusIcon(statusValue) {
+            switch(statusValue) {
+                case 'active': return '<i class="fas fa-check-circle"></i>';
+                case 'inactive': return '<i class="fas fa-pause-circle"></i>';
+                case 'error': return '<i class="fas fa-exclamation-triangle"></i>';
+                case 'process': return '<i class="fas fa-sync-alt fa-spin"></i>';
+                case 'withdraw': return '<i class="fas fa-money-check-alt"></i>';
+                default: return '<i class="fas fa-question-circle"></i>';
+            }
+        }
+
+        // Fungsi untuk merender tabel
+        function renderTable(data) {
+            const tableBody = document.getElementById('table-body');
+            tableBody.innerHTML = '';
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                
+                // Status button HTML
+                const statusButtonClass = getStatusClass(item.status);
+                const statusButtonText = getStatusText(item.status);
+                const statusIcon = getStatusIcon(item.status);
+                
+                // Tentukan apakah User ID perlu disensor
+                const displayUserId = maskUserId(item.userId, item.isManual);
+                const userIdClass = item.isManual ? 'user-id user-id-full' : 'user-id user-id-masked';
+                
+                row.innerHTML = `
+                    <td>${item.no}</td>
+                    <td>${item.gameName}</td>
+                    <td>${item.provider}</td>
+                    <td class="${userIdClass}" title="${item.isManual ? 'User ID Manual (Lengkap)' : 'User ID Otomatis (Disensor)'}">${displayUserId}</td>
+                    <td>
+                        <button class="status-button ${statusButtonClass}" data-id="${item.userId}" data-status="${item.status}">
+                            <span class="status-indicator"></span>
+                            ${statusIcon} ${statusButtonText}
+                        </button>
+                    </td>
+                    <td class="rate-win">${item.rateWin}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Tambahkan event listener untuk tombol status
+            document.querySelectorAll('.status-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const userId = this.getAttribute('data-id');
+                    const currentStatus = this.getAttribute('data-status');
+                    
+                    // Tentukan status berikutnya (siklus: active -> inactive -> error -> process -> withdraw -> active)
+                    let newStatus;
+                    switch(currentStatus) {
+                        case 'active': newStatus = 'inactive'; break;
+                        case 'inactive': newStatus = 'error'; break;
+                        case 'error': newStatus = 'process'; break;
+                        case 'process': newStatus = 'withdraw'; break;
+                        case 'withdraw': newStatus = 'active'; break;
+                        default: newStatus = 'active';
+                    }
+                    
+                    // Update atribut data-status
+                    this.setAttribute('data-status', newStatus);
+                    
+                    // Update tampilan tombol
+                    this.className = `status-button ${getStatusClass(newStatus)}`;
+                    this.innerHTML = `<span class="status-indicator"></span> ${getStatusIcon(newStatus)} ${getStatusText(newStatus)}`;
+                    
+                    // Update data di local storage jika ada
+                    updateStoredDataStatus(userId, newStatus);
+                });
+            });
+        }
+
+        // Fungsi untuk menyimpan data ke local storage
+        function saveDataToStorage(data) {
+            localStorage.setItem('gameData', JSON.stringify(data));
+            localStorage.setItem('manualUsers', JSON.stringify(Array.from(manualUsers)));
+        }
+
+        // Fungsi untuk mengambil data dari local storage
+        function getDataFromStorage() {
+            const storedData = localStorage.getItem('gameData');
+            const storedManualUsers = localStorage.getItem('manualUsers');
+            
+            if (storedManualUsers) {
+                const manualUsersArray = JSON.parse(storedManualUsers);
+                manualUsersArray.forEach(user => manualUsers.add(user));
+            }
+            
+            return storedData ? JSON.parse(storedData) : null;
+        }
+
+        // Fungsi untuk mengupdate status data yang disimpan
+        function updateStoredDataStatus(userId, newStatus) {
+            const storedData = getDataFromStorage();
+            if (storedData) {
+                const itemIndex = storedData.findIndex(item => item.userId === userId);
+                if (itemIndex !== -1) {
+                    storedData[itemIndex].status = newStatus;
+                    saveDataToStorage(storedData);
+                }
+            }
+        }
+
+        // Fungsi untuk menambahkan user baru
+        function addNewUser() {
+            const newUserIdInput = document.getElementById('new-user-id');
+            const newGameSelect = document.getElementById('new-game');
+            const newStatusSelect = document.getElementById('new-status');
+            
+            let newUserId = newUserIdInput.value.trim();
+            const newGame = newGameSelect.value;
+            const newStatus = newStatusSelect.value;
+            
+            if (!newUserId) {
+                alert('Silakan masukkan User ID');
+                return;
+            }
+            
+            if (!newGame) {
+                alert('Silakan pilih game');
+                return;
+            }
+            
+            // Validasi minimal: User ID harus memiliki setidaknya 3 karakter
+            if (newUserId.length < 3) {
+                alert('User ID harus memiliki minimal 3 karakter');
+                return;
+            }
+            
+            // Cari provider untuk game yang dipilih
+            const selectedGame = games.find(game => game.name === newGame);
+            if (!selectedGame) {
+                alert('Game tidak valid');
+                return;
+            }
+            
+            // Ambil data yang ada
+            let currentData = getDataFromStorage();
+            if (!currentData) {
+                currentData = generateRandomData();
+            }
+            
+            // Cek apakah user ID sudah ada
+            const existingUser = currentData.find(item => item.userId === newUserId);
+            if (existingUser) {
+                alert(`User ID "${newUserId}" sudah ada dalam data. Silakan gunakan User ID lain.`);
+                return;
+            }
+            
+            // Tambahkan ke daftar user manual (tidak disensor)
+            manualUsers.add(newUserId);
+            
+            // Buat item baru
+            const newItem = {
+                no: currentData.length + 1,
+                gameName: selectedGame.name,
+                provider: selectedGame.provider,
+                userId: newUserId,
+                status: newStatus,
+                rateWin: generateRandomRateWin(),
+                isManual: true
+            };
+            
+            // Tambahkan ke data
+            currentData.push(newItem);
+            
+            // Simpan dan render ulang
+            saveDataToStorage(currentData);
+            renderTable(currentData);
+            
+            // Reset form
+            newUserIdInput.value = '';
+            newGameSelect.value = '';
+            newStatusSelect.value = 'active';
+            
+            // Beri feedback
+            alert(`User ID "${newUserId}" berhasil ditambahkan dengan status ${getStatusText(newStatus)}!\n\nUser ID manual ini akan ditampilkan LENGKAP (tidak disensor).`);
+            
+            // Scroll ke tabel untuk melihat data baru
+            document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fungsi untuk refresh data (full - semua data diganti)
+        function refreshFullData() {
+            // Kosongkan data manual
+            manualUsers.clear();
+            
+            // Generate data baru
+            const newData = generateRandomData();
+            
+            // Simpan dan render
+            saveDataToStorage(newData);
+            renderTable(newData);
+            
+            // Tampilkan pesan
+            const infoDiv = document.querySelector('.data-info');
+            const infoText = document.getElementById('refresh-info');
+            infoText.textContent = 'SEMUA data telah diganti dengan data acak baru (termasuk data manual)';
+            infoDiv.style.background = 'rgba(220, 53, 69, 0.2)';
+            infoDiv.style.borderColor = '#dc3545';
+            
+            setTimeout(() => {
+                infoDiv.style.background = '';
+                infoDiv.style.borderColor = '#D4AF37';
+            }, 3000);
+            
+            // Update info text berdasarkan mode
+            updateRefreshInfo();
+        }
+
+        // Fungsi untuk refresh data otomatis saja
+        function refreshAutoData() {
+            // Ambil data yang ada
+            const existingData = getDataFromStorage() || [];
+            const manualData = existingData.filter(item => item.isManual);
+            
+            // Generate data otomatis baru
+            const autoData = generateRandomData();
+            
+            // Gabungkan data manual dengan data otomatis baru
+            const newData = [...manualData, ...autoData.slice(0, 10 - manualData.length)];
+            
+            // Update nomor urut
+            newData.forEach((item, index) => {
+                item.no = index + 1;
+            });
+            
+            // Simpan dan render
+            saveDataToStorage(newData);
+            renderTable(newData);
+            
+            // Tampilkan pesan
+            const infoDiv = document.querySelector('.data-info');
+            const infoText = document.getElementById('refresh-info');
+            infoText.textContent = 'Data otomatis telah diperbarui! User ID manual tetap dipertahankan.';
+            infoDiv.style.background = 'rgba(40, 167, 69, 0.2)';
+            infoDiv.style.borderColor = '#28a745';
+            
+            setTimeout(() => {
+                infoDiv.style.background = '';
+                infoDiv.style.borderColor = '#D4AF37';
+            }, 3000);
+            
+            // Update info text berdasarkan mode
+            updateRefreshInfo();
+        }
+
+        // Fungsi untuk update info refresh berdasarkan mode
+        function updateRefreshInfo() {
+            const infoText = document.getElementById('refresh-info');
+            if (refreshMode === 'full') {
+                infoText.textContent = 'Refresh akan mengganti SEMUA data dengan data acak baru';
+            } else {
+                infoText.textContent = 'Refresh hanya akan mengganti data otomatis, data manual tetap';
+            }
+        }
+
+        // Fungsi untuk mengatur mode refresh
+        function setRefreshMode(mode) {
+            refreshMode = mode;
+            
+            // Update tampilan tombol
+            document.getElementById('refresh-full').classList.remove('active');
+            document.getElementById('refresh-auto').classList.remove('active');
+            document.getElementById(`refresh-${mode}`).classList.add('active');
+            
+            // Update info
+            updateRefreshInfo();
+        }
+
+        // Fungsi untuk refresh data berdasarkan mode yang dipilih
+        function refreshData() {
+            if (refreshMode === 'full') {
+                refreshFullData();
+            } else {
+                refreshAutoData();
+            }
+        }
+
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Isi dropdown game
+            populateGameDropdown();
+            
+            // Cek apakah ada data di local storage
+            let initialData = getDataFromStorage();
+            
+            // Jika tidak ada, buat data acak baru
+            if (!initialData) {
+                initialData = generateRandomData();
+                saveDataToStorage(initialData);
+            }
+            
+            // Render tabel dengan data
+            renderTable(initialData);
+            
+            // Tambahkan event listener untuk tombol tambah user
+            document.getElementById('add-user-btn').addEventListener('click', addNewUser);
+            
+            // Tambahkan event listener untuk tombol refresh
+            document.getElementById('refresh-btn').addEventListener('click', refreshData);
+            
+            // Tambahkan event listener untuk tombol mode refresh
+            document.getElementById('refresh-full').addEventListener('click', function() {
+                setRefreshMode('full');
+            });
+            
+            document.getElementById('refresh-auto').addEventListener('click', function() {
+                setRefreshMode('auto');
+            });
+            
+            // Tambahkan event listener untuk input user ID (bisa juga dengan enter)
+            document.getElementById('new-user-id').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addNewUser();
+                }
+            });
+            
+            // Contoh user ID untuk placeholder (beragam format)
+            const exampleIds = ['budi123', 'sari_45', 'anton-7', 'john_doe99', 'user-xyz_2023'];
+            const randomExample = exampleIds[getRandomInt(0, exampleIds.length - 1)];
+            document.getElementById('new-user-id').placeholder = `Contoh: ${randomExample}`;
+            
+            // Update info refresh
+            updateRefreshInfo();
+        });
+    </script>
+</body>
+</html>
